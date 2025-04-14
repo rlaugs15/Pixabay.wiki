@@ -49,3 +49,4 @@
 
 ## 실험 내용
  - [조건부 렌더링 vs 레이지 로딩(조건부)](https://velog.io/@rlaugs15/Lazy-loading-preload%EB%A1%9C-Component-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0#%EC%A1%B0%EA%B1%B4%EB%B6%80-%EB%A0%8C%EB%8D%94%EB%A7%81-vs-%EB%A0%88%EC%9D%B4%EC%A7%80-%EB%A1%9C%EB%94%A9%EC%A1%B0%EA%B1%B4%EB%B6%80)
+ - [레이아웃 시프트](https://velog.io/@rlaugs15/%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83-%EC%8B%9C%ED%94%84%ED%8A%B8Layout-Shift)
