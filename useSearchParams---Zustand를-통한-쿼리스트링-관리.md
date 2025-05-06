@@ -37,11 +37,11 @@ const fetchNextPage = type === "video" ? fetchVideoNextPage : fetchImageNextPage
 
 ## 리팩토링 목표
 
-__1. 훅 통합:__ 이미지/영상 API를 하나의 훅으로 통합
-__2. 전역 상태:__ Zustand로 모든 쿼리 상태 통합
-__3. 쿼리스트링 연동:__ useSearchParams + Zustand 동기화
-__4. 조건부 파라미터:__ type에 따라 image_type 또는 video_type만 포함
-__5. 단순 컴포넌트:__ 컴포넌트는 "뷰만 담당"하도록 설계
+__1. 훅 통합:__ 이미지/영상 API를 하나의 훅으로 통합  
+__2. 전역 상태:__ Zustand로 모든 쿼리 상태 통합  
+__3. 쿼리스트링 연동:__ useSearchParams + Zustand 동기화  
+__4. 조건부 파라미터:__ type에 따라 image_type 또는 video_type만 포함  
+__5. 단순 컴포넌트:__ 컴포넌트는 "뷰만 담당"하도록 설계  
 
 ---
 
