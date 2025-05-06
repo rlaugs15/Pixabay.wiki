@@ -95,3 +95,5 @@ useQuery({
 
 ####  이력서에 쓸 한 줄 요약
  - 탠스택 쿼리의 쿼리 키에 undefined 파라미터가 포함되어 캐시가 중복되는 이슈를 정제 로직으로 해결하여, 캐싱 효율과 쿼리 일관성 향상
+
+ -  [useSearchParams Zustand를 통한 쿼리스트링 관리](https://github.com/rlaugs15/Pixabay/wiki/useSearchParams---Zustand%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%BF%BC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A7%81-%EA%B4%80%EB%A6%AC)
