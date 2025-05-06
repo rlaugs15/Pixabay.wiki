@@ -149,6 +149,13 @@ const setTypeParamsClick = (value: string) => {
 
 ```tsx
 // Home.tsx
+const [searchParams, setSearchParams] = useSearchParams();
+const { type, initFromSearchParams, setOrder } = useQueryParamsStore();
+
+useEffect(() => {
+  initFromSearchParams(searchParams);
+}, [searchParams]);
+
 const { data, fetchNextPage } = useInfiniteContents();
 
 return (
