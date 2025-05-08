@@ -47,14 +47,7 @@
    - CDN 이미지 사용 또는 미리 렌더링된 콘텐츠 제공
    - [WebP 대응 최적화 컴포넌트](https://github.com/rlaugs15/Pixabay/wiki/LCP-%EA%B0%9C%EC%84%A0:-WebP-%EB%8C%80%EC%9D%91-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
 
-### CLS (Cumulative Layout Shift) — 사용자 경험 개선
- - __문제 원인__
-   - 이미지나 광고가 로드되면서 콘텐츠가 밀려나는 현상 발생
- - __해결 방법__
-   - `<img>` 또는 컴포넌트에 width와 height를 고정값으로 지정
-   - 고정된 높이의 컨테이너를 미리 렌더링 (예: min-height)
-   - 동적 콘텐츠(예: 배너, 폰트, 광고 등)는 애니메이션 없이 공간 확보 후 로드
-   - 이미지 컴포넌트화할 때 스타일로 크기 고정해주기
+### [CLS (Cumulative Layout Shift) — 사용자 경험 개선](https://github.com/rlaugs15/Pixabay/wiki/CLS-(Cumulative-Layout-Shift)-%E2%80%94-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0)
 
 ### FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선
  - __문제 원인__
