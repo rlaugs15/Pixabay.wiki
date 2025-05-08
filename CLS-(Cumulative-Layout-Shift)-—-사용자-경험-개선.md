@@ -1,4 +1,6 @@
 ## 문제 원인
+<img width="271" alt="Image" src="https://github.com/user-attachments/assets/7dd8d5df-8f39-4796-800e-0091c9ba89fa" />
+
  - 이미지나 광고가 로드되면서 콘텐츠가 밀려나는 현상 발생
 
 ## 시도할 방법
