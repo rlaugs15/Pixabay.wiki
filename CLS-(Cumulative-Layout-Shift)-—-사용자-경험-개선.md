@@ -36,7 +36,26 @@
   src={image.largeImageURL}
   alt={`slide-${image.id}`}
   loading="eager" // CLS 개선 핵심
+  className="w-full h-auto object-cover object-center"
+/>
+```
+
+## 추가사항
+`loading="eager"`만으로도 CLS가 상당히 개선되었지만 `fetchpriority="high"`를 적용해보았다.
+ - `<img>`에 `loading="eager"` 및 `fetchpriority="high"`를 함께 명시해 LCP와 CLS를 동시에 개선
+
+>#### fetchpriority="high"란?
+> - 브라우저가 해당 리소스를 **최우선 순위**로 가져오도록 지시
+> - eager와 함께 쓰면 특히 **LCP 이미지의 지연 현상 및 레이아웃 이동이 크게 줄어듦**
+
+### 적용 코드
+```tsx
+<img
+  src={image.largeImageURL}
+  alt={`slide-${image.id}`}
+  loading="eager" // CLS 개선 핵심
   fetchpriority="high" // LCP까지 함께 최적화 (선택 사항)
   className="w-full h-auto object-cover object-center"
 />
 ```
+
