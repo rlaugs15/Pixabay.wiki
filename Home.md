@@ -43,7 +43,8 @@
  - __해결 방법__
    - 이미지 최적화: WebP, AVIF 등으로 포맷 변경
    - 중요 이미지에는 lazy loading 제거 또는 `loading="eager"` 지정
-   - react-lazyload 등의 최적화 도구 활용
+   - 화면에 보이지 않는 이미지들은 lazy-loading 하여 불필요한 렌더링이 발생하지 않도록 시도
+     - react-lazyload 등의 최적화 도구 활용
    - CDN 이미지 사용 또는 미리 렌더링된 콘텐츠 제공
    - [WebP 대응 최적화 컴포넌트](https://github.com/rlaugs15/Pixabay/wiki/LCP-%EA%B0%9C%EC%84%A0:-WebP-%EB%8C%80%EC%9D%91-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
 
