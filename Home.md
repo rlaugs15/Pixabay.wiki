@@ -134,6 +134,8 @@ export default function Home() {
  - HomeContent 내부의 이미지가 가장 큰 콘텐츠이기 때문이다.
  - LCP 요소가 lazy 되면 LCP 지표가 나빠진 것
 
+>**나는 배너가 빨리 보여야 유저가 지루해하지 않을 거라 판단하므로 LCP 점수를 높이기 위해 레이지 로딩을 제거하는 건 옳지 못하다고 생각한다.**
+
 ## 시맨틱 태그의 중요성
 
  - **[LCP (Largest Contentful Paint)](https://web.dev/articles/lcp?hl=ko)**
