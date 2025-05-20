@@ -157,3 +157,20 @@ export default function Home() {
  - **[TTFB (Time to First Byte)](https://web.dev/articles/ttfb?hl=ko)**
    - 서버에서 첫 바이트를 받는 시간
    - 직접적인 DOM 요소는 없지만, 서버 응답과 관련 있음 (SSR 영향 큼)
+
+### 각 요소가 중요한 이유
+ - **`<img>`**
+   - 가장 빈번한 LCP 원인 요소
+   - `loading="lazy"` 사용 시 오히려 LCP 지연, 중요한 이미지는 `eager`로 처리
+
+ - **`<video>`**
+   - `poster` 속성이 있을 경우 LCP 대상이 될 수 있음
+
+ - **`<h1>`, `<h2>` 등**
+   - 크기가 크고 위쪽에 있다면 LCP로 잡힐 가능성 있음
+
+ - **`<div>`, `<section>` 등**
+   - 내부 콘텐츠 변화로 인한 레이아웃 시프트(CLS) 유발 가능
+
+ - **`<button>`, `<input>`, `<a>`**
+   - NP 지표에서 클릭/입력 후 반응 시간 측정 대상
