@@ -20,7 +20,6 @@
    - 화면에 보이지 않는 이미지들은 lazy-loading 하여 불필요한 렌더링이 발생하지 않도록 시도
      - react-lazyload 등의 최적화 도구 활용
    - CDN 이미지 사용 또는 미리 렌더링된 콘텐츠 제공
-   - [WebP 대응 최적화 컴포넌트](https://github.com/rlaugs15/Pixabay/wiki/LCP-%EA%B0%9C%EC%84%A0:-WebP-%EB%8C%80%EC%9D%91-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
    - fetch()를 통한 이미지 선요청
 
 ## 해결 방법
@@ -30,6 +29,28 @@
  - 화면에 보이지 않는 이미지들은 lazy-loading
 
 ### fetch() 기반 프리패치
+ - **브라우저에게 이미지 파일을 먼저 요청해서, 캐시에 저장해두는 방식**
+ - 나중에 `<img src="...">`가 렌더될 때 브라우저가 이미 받아둔 이미지를 바로 보여줄 수 있어서 LCP 개선에 도움
+
+**코드 예시**
+```typescript
+// 이미지 URL을 받아 fetch 요청만 보내는 함수
+const prefetchImage = (url: string) => {
+  fetch(url, { mode: "no-cors" }) // 이미지라 CORS 설정 필요 없음
+    .then(() => {
+      console.log("이미지 프리패치 성공", url);
+    })
+    .catch((err) => {
+      console.log("프리패치 실패", err);
+    });
+};
+```
+
+#### 과정
+1. <img src="...">는 이미지를 즉시 보여주면서 처음 다운로드  
+2. `fetch("...")`는 이미지를 미리 받아놓기만 함 (화면에 보이진 않음)  
+3. 브라우저는 해당 이미지를 캐시에 보관  
+4. 나중에 `<img>`가 같은 URL로 렌더되면, 이미 받아놓은 걸 바로 씀  
 
 
 ### 콘텐츠 컴포넌트에 lazy-loading 적용
