@@ -145,7 +145,7 @@ export default function Home() {
  - HomeContent 내부의 이미지가 가장 큰 콘텐츠이기 때문이다.
  - LCP 요소가 lazy 되면 LCP 지표가 나빠진 것
 
-### 시맨틱 태그의 중요성
+## 시맨틱 태그의 중요성
 
  - **[LCP (Largest Contentful Paint)](https://web.dev/articles/lcp?hl=ko)**
    - 가장 큰 시각적 콘텐츠가 렌더링되는 시간
