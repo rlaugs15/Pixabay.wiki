@@ -103,45 +103,8 @@ useQuery({
  -  [useSearchParams Zustand를 통한 쿼리스트링 관리](https://github.com/rlaugs15/Pixabay/wiki/useSearchParams---Zustand%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%BF%BC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A7%81-%EA%B4%80%EB%A6%AC)
 
 ## 후기
-## [라이트하우스 점수가 높으면 무조건 좋은 사이트일까?](https://github.com/rlaugs15/Pixabay/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4-%EC%A0%90%EC%88%98%EA%B0%80-%EB%86%92%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%A1%B0%EA%B1%B4-%EC%A2%8B%EC%9D%80-%EC%82%AC%EC%9D%B4%ED%8A%B8%EC%9D%BC%EA%B9%8C%3F)
- - 레이지 로딩을 적용했지만 오히려 떨어져버린 LCP 점수
+ - [**라이트하우스 점수가 높으면 무조건 좋은 사이트일까?**](https://github.com/rlaugs15/Pixabay/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4-%EC%A0%90%EC%88%98%EA%B0%80-%EB%86%92%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%A1%B0%EA%B1%B4-%EC%A2%8B%EC%9D%80-%EC%82%AC%EC%9D%B4%ED%8A%B8%EC%9D%BC%EA%B9%8C%3F)
+   - 레이지 로딩을 적용했지만 오히려 떨어져버린 LCP 점수
+ - [**시맨틱 태그의 중요성**](https://github.com/rlaugs15/Pixabay/wiki/%EC%8B%9C%EB%A7%A8%ED%8B%B1-%ED%83%9C%EA%B7%B8%EC%9D%98-%EC%A4%91%EC%9A%94%EC%84%B1)
+   - 시맨틱 태그는 SEO 뿐 아니라 라이트하우스 점수에도 영향을 미친다.
 
-
-## 시맨틱 태그의 중요성
-
- - **[LCP (Largest Contentful Paint)](https://web.dev/articles/lcp?hl=ko)**
-   - 가장 큰 시각적 콘텐츠가 렌더링되는 시간
-   - `<img>`, `<video>`, `<h1>~<h6>`, `<picture>`, `background-image`(조건부)
-
- - **[FCP (First Contentful Paint)](https://web.dev/articles/fcp?hl=ko)**
-   - 첫 텍스트나 이미지 등 콘텐츠가 브라우저에 표시되는 시간
-   - `<p>`, `<img>`, `<svg>`, `<canvas>`, `<h1>` 등 최초 렌더링 가능한 요소
-
- - **[CLS (Cumulative Layout Shift)](https://web.dev/articles/cls?hl=ko)**
-   - 레이아웃이 얼마나 불안정한지를 측정
-   - `<img>` (너비/높이 미지정 시), 동적 `<div>/<section>` 등이 원인
-
- - **[INP (Interaction to Next Paint)](https://web.dev/articles/inp?hl=ko)**
-   - 사용자의 입력(클릭 등) 이후 반응 속도
-   - `<button>`, `<input>`, `<a>`, `onclick` 핸들러 포함 요소 전반
-
- - **[TTFB (Time to First Byte)](https://web.dev/articles/ttfb?hl=ko)**
-   - 서버에서 첫 바이트를 받는 시간
-   - 직접적인 DOM 요소는 없지만, 서버 응답과 관련 있음 (SSR 영향 큼)
-
-### 각 요소가 중요한 이유
- - **`<img>`**
-   - 가장 빈번한 LCP 원인 요소
-   - `loading="lazy"` 사용 시 오히려 LCP 지연, 중요한 이미지는 `eager`로 처리
-
- - **`<video>`**
-   - `poster` 속성이 있을 경우 LCP 대상이 될 수 있음
-
- - **`<h1>`, `<h2>` 등**
-   - 크기가 크고 위쪽에 있다면 LCP로 잡힐 가능성 있음
-
- - **`<div>`, `<section>` 등**
-   - 내부 콘텐츠 변화로 인한 레이아웃 시프트(CLS) 유발 가능
-
- - **`<button>`, `<input>`, `<a>`**
-   - NP 지표에서 클릭/입력 후 반응 시간 측정 대상
