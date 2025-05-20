@@ -103,38 +103,9 @@ useQuery({
  -  [useSearchParams Zustand를 통한 쿼리스트링 관리](https://github.com/rlaugs15/Pixabay/wiki/useSearchParams---Zustand%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%BF%BC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A7%81-%EA%B4%80%EB%A6%AC)
 
 ## 후기
-## 라이트하우스 점수가 높으면 무조건 좋은 사이트일까?
-사용자 입장에서 생각하여 레이지로딩을 적용 도중 의문이 들었다.
+## [라이트하우스 점수가 높으면 무조건 좋은 사이트일까?](https://github.com/rlaugs15/Pixabay/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4-%EC%A0%90%EC%88%98%EA%B0%80-%EB%86%92%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%A1%B0%EA%B1%B4-%EC%A2%8B%EC%9D%80-%EC%82%AC%EC%9D%B4%ED%8A%B8%EC%9D%BC%EA%B9%8C%3F)
+ - 레이지 로딩을 적용했지만 오히려 떨어져버린 LCP 점수
 
-### 콘텐츠 컴포넌트에 lazy-loading 적용
-<img width="722" alt="Image" src="https://github.com/user-attachments/assets/17df3c0a-f2b4-45cf-ae1f-82f7f2fc73b7" />
-
-```typescript
-const HomeContent = lazy(() => import("@/features/home/components/HomeContent"));
-
-export default function Home() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const type = useQueryParamsStore((state) => state.type);
-
-  return (
-    <div className="w-full">
-      <FillterTabSection searchParams={searchParams} setSearchParams={setSearchParams} />
-      <HomeContent type={type} />
-    </div>
-  );
-}
-```
- - 현재 이미지들은 한 페이지에 20개 씩 불러오는 상황
- - 콘텐츠를 보여주는 것도 중요하지만 메인 배너가 먼저 보여야 유저가 지루하지 않아 이탈율이 적을 거라고 판단
-
-### 하지만 결과는?
- - CLS: 0.15 -> 0.44로 하락
-
-### 왜 이런 현상이 발생했을까?
- - HomeContent 내부의 이미지가 가장 큰 콘텐츠이기 때문이다.
- - LCP 요소가 lazy 되면 LCP 지표가 나빠진 것
-
->**나는 배너가 빨리 보여야 유저가 지루해하지 않을 거라 판단하므로 LCP 점수를 높이기 위해 레이지 로딩을 제거하는 건 옳지 못하다고 생각한다.**
 
 ## 시맨틱 태그의 중요성
 
