@@ -103,8 +103,8 @@ useQuery({
  -  [useSearchParams Zustand를 통한 쿼리스트링 관리](https://github.com/rlaugs15/Pixabay/wiki/useSearchParams---Zustand%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%BF%BC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A7%81-%EA%B4%80%EB%A6%AC)
 
 ## 후기
- - [**라이트하우스 점수가 높으면 무조건 좋은 사이트일까?**](https://github.com/rlaugs15/Pixabay/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4-%EC%A0%90%EC%88%98%EA%B0%80-%EB%86%92%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%A1%B0%EA%B1%B4-%EC%A2%8B%EC%9D%80-%EC%82%AC%EC%9D%B4%ED%8A%B8%EC%9D%BC%EA%B9%8C%3F)
+ - ### [라이트하우스 점수가 높으면 무조건 좋은 사이트일까?](https://github.com/rlaugs15/Pixabay/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4-%EC%A0%90%EC%88%98%EA%B0%80-%EB%86%92%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%A1%B0%EA%B1%B4-%EC%A2%8B%EC%9D%80-%EC%82%AC%EC%9D%B4%ED%8A%B8%EC%9D%BC%EA%B9%8C%3F)
    - 레이지 로딩을 적용했지만 오히려 떨어져버린 LCP 점수
- - [**시맨틱 태그의 중요성**](https://github.com/rlaugs15/Pixabay/wiki/%EC%8B%9C%EB%A7%A8%ED%8B%B1-%ED%83%9C%EA%B7%B8%EC%9D%98-%EC%A4%91%EC%9A%94%EC%84%B1)
+ - ### [시맨틱 태그의 중요성](https://github.com/rlaugs15/Pixabay/wiki/%EC%8B%9C%EB%A7%A8%ED%8B%B1-%ED%83%9C%EA%B7%B8%EC%9D%98-%EC%A4%91%EC%9A%94%EC%84%B1)
    - 시맨틱 태그는 SEO 뿐 아니라 라이트하우스 점수에도 영향을 미친다.
 
