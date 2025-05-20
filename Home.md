@@ -112,3 +112,57 @@ useQuery({
  - 탠스택 쿼리의 쿼리 키에 undefined 파라미터가 포함되어 캐시가 중복되는 이슈를 정제 로직으로 해결하여, 캐싱 효율과 쿼리 일관성 향상
 
  -  [useSearchParams Zustand를 통한 쿼리스트링 관리](https://github.com/rlaugs15/Pixabay/wiki/useSearchParams---Zustand%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%BF%BC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A7%81-%EA%B4%80%EB%A6%AC)
+
+## 후기
+## 라이트하우스 점수가 높으면 무조건 좋은 사이트일까?
+사용자 입장에서 생각하여 레이지로딩을 적용 도중 의문이 들었다.
+
+### 콘텐츠 컴포넌트에 lazy-loading 적용
+<img width="722" alt="Image" src="https://github.com/user-attachments/assets/17df3c0a-f2b4-45cf-ae1f-82f7f2fc73b7" />
+
+```typescript
+const HomeContent = lazy(() => import("@/features/home/components/HomeContent"));
+
+export default function Home() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const type = useQueryParamsStore((state) => state.type);
+
+  return (
+    <div className="w-full">
+      <FillterTabSection searchParams={searchParams} setSearchParams={setSearchParams} />
+      <HomeContent type={type} />
+    </div>
+  );
+}
+```
+ - 현재 이미지들은 한 페이지에 20개 씩 불러오는 상황
+ - 콘텐츠를 보여주는 것도 중요하지만 메인 배너가 먼저 보여야 유저가 지루하지 않아 이탈율이 적을 거라고 판단
+
+### 하지만 결과는?
+ - CLS: 0.15 -> 0.44로 하락
+
+### 왜 이런 현상이 발생했을까?
+ - HomeContent 내부의 이미지가 가장 큰 콘텐츠이기 때문이다.
+ - LCP 요소가 lazy 되면 LCP 지표가 나빠진 것
+
+### 시맨틱 태그의 중요성
+
+ - **[LCP (Largest Contentful Paint)](https://web.dev/articles/lcp?hl=ko)**
+   - 가장 큰 시각적 콘텐츠가 렌더링되는 시간
+   - `<img>`, `<video>`, `<h1>~<h6>`, `<picture>`, `background-image`(조건부)
+
+ - **[FCP (First Contentful Paint)](https://web.dev/articles/fcp?hl=ko)**
+   - 첫 텍스트나 이미지 등 콘텐츠가 브라우저에 표시되는 시간
+   - `<p>`, `<img>`, `<svg>`, `<canvas>`, `<h1>` 등 최초 렌더링 가능한 요소
+
+ - **[CLS (Cumulative Layout Shift)](https://web.dev/articles/cls?hl=ko)**
+   - 레이아웃이 얼마나 불안정한지를 측정
+   - `<img>` (너비/높이 미지정 시), 동적 `<div>/<section>` 등이 원인
+
+ - **[INP (Interaction to Next Paint)](https://web.dev/articles/inp?hl=ko)**
+   - 사용자의 입력(클릭 등) 이후 반응 속도
+   - `<button>`, `<input>`, `<a>`, `onclick` 핸들러 포함 요소 전반
+
+ - **[TTFB (Time to First Byte)](https://web.dev/articles/ttfb?hl=ko)**
+   - 서버에서 첫 바이트를 받는 시간
+   - 직접적인 DOM 요소는 없지만, 서버 응답과 관련 있음 (SSR 영향 큼)
