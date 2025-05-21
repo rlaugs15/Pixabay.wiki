@@ -1,5 +1,4 @@
 ## 문제 원인
-<img width="271" alt="Image" src="https://github.com/user-attachments/assets/7dd8d5df-8f39-4796-800e-0091c9ba89fa" />
 
  - 이미지가 로드되면서 콘텐츠가 밀려나는 현상 발생
 
@@ -14,7 +13,6 @@
  - `<img>`에 `loading="eager"` 적용
 
 ## 결과
-<img width="360" alt="Image" src="https://github.com/user-attachments/assets/f9b62b24-cd13-4d81-82e3-30ba2e71e0cd" />
 
  - HomeHero 컴포넌트의 슬라이드 이미지에 loading="eager" 옵션을 명시한 뒤, CLS 점수가 0.17 → 0.00으로 개선
 
