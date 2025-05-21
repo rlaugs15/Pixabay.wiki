@@ -53,8 +53,8 @@ export default function MainLayout() {
   const queryClient = useQueryClient();
   useEffect(() => {
     queryClient.prefetchQuery({
-      queryKey: imageKeys.listWithParams({ page: 1, per_page: 3 }),
-      queryFn: () => api.getImages({ page: 1, per_page: 3 }),
+      queryKey: imageKeys.listWithParams({ per_page: 3 }),
+      queryFn: () => api.getImages({ per_page: 3 }),
       staleTime: 1000 * 60 * 5,
     });
   }, []);
