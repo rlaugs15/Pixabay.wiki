@@ -14,7 +14,7 @@
    - 클라이언트측 렌더링
 
 ## 시도할 방법
-   -**이미지 최적화: WebP, AVIF 등으로 포맷 변경(핵심)**
+   - **이미지 최적화: WebP, AVIF 등으로 포맷 변경(핵심)**
    - 중요 이미지에는 lazy loading 제거 또는 `loading="eager` 지정
    - 화면에 보이지 않는 이미지들은 lazy-loading 하여 불필요한 렌더링이 발생하지 않도록 시도
      - react-lazyload 등의 최적화 도구 활용
