@@ -19,12 +19,14 @@
    - 화면에 보이지 않는 이미지들은 lazy-loading 하여 불필요한 렌더링이 발생하지 않도록 시도
      - react-lazyload 등의 최적화 도구 활용
    - CDN 이미지 사용 또는 미리 렌더링된 콘텐츠 제공
+   - 탠스택 쿼리의 prefetchQuery 사용
    - ~~fetch()를 통한 이미지 선요청~~
 
 ## 해결 방법
 **지금 상황(오픈 API + 리액트 앱)에서는 두 가지 방법으로 제한된다고 판단**
  - 중요 이미지에 `loading="eager` 지정
  - ~~`fetch()`를 통한 이미지 선요청~~
+ - 탠스택 쿼리의 prefetchQuery 사용
  - 화면에 보이지 않는 이미지들은 lazy-loading
 
 ### 콘텐츠 컴포넌트에 lazy-loading 적용
