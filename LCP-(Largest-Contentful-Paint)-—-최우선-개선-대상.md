@@ -7,7 +7,6 @@
    - `background-image` 속성의 `url()`로 로드되는 요소
 
 ## 주요 문제 원인
-<img width="349" alt="Image" src="https://github.com/user-attachments/assets/6d0b8998-09ea-4f20-ab33-03951bfb6d46" />
 
    - 느린 서버 응답 시간
    - 자바스크립트와 CSS의 렌더 블로킹
@@ -20,31 +19,24 @@
    - 화면에 보이지 않는 이미지들은 lazy-loading 하여 불필요한 렌더링이 발생하지 않도록 시도
      - react-lazyload 등의 최적화 도구 활용
    - CDN 이미지 사용 또는 미리 렌더링된 콘텐츠 제공
-   - ~~fetch()를 통한 이미지 선요청~~
+   - fetch()를 통한 이미지 선요청
 
 ## 해결 방법
 지금 상황(오픈 API + 리액트 앱)에서는 두 가지 방법으로 제한된다고 판단
  - 중요 이미지에 `loading="eager` 지정
- - ~~`fetch()`를 통한 이미지 선요청~~
+ - `fetch()`를 통한 이미지 선요청
  - 화면에 보이지 않는 이미지들은 lazy-loading
 
 ### 콘텐츠 컴포넌트에 lazy-loading 적용
 <img width="722" alt="Image" src="https://github.com/user-attachments/assets/17df3c0a-f2b4-45cf-ae1f-82f7f2fc73b7" />
 
 ```typescript
-const HomeContent = lazy(() => import("@/features/home/components/HomeContent"));
-
-export default function Home() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const type = useQueryParamsStore((state) => state.type);
-
-  return (
-    <div className="w-full">
-      <FillterTabSection searchParams={searchParams} setSearchParams={setSearchParams} />
-      <HomeContent type={type} />
-    </div>
-  );
-}
+<section className="w-full relative">
+  <Suspense fallback={<div className="animate-pulse w-full min-h-[500px]" />}>
+        <HomeMasonrySection data={data} type={type} />
+        <div ref={observerRef} className="h-[1px]" />
+      </Suspense>
+</section>
 ```
  - 현재 이미지들은 한 페이지에 20개 씩 불러오는 상황
  - 콘텐츠를 보여주는 것도 중요하지만 메인 배너가 먼저 보여야 유저가 지루하지 않아 이탈율이 적을 거라고 판단
