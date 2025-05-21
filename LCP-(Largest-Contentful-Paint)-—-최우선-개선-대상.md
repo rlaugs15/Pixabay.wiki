@@ -19,12 +19,12 @@
    - 화면에 보이지 않는 이미지들은 lazy-loading 하여 불필요한 렌더링이 발생하지 않도록 시도
      - react-lazyload 등의 최적화 도구 활용
    - CDN 이미지 사용 또는 미리 렌더링된 콘텐츠 제공
-   - fetch()를 통한 이미지 선요청
+   - ~~fetch()를 통한 이미지 선요청~~
 
 ## 해결 방법
 **지금 상황(오픈 API + 리액트 앱)에서는 두 가지 방법으로 제한된다고 판단**
  - 중요 이미지에 `loading="eager` 지정
- - `fetch()`를 통한 이미지 선요청
+ - ~~`fetch()`를 통한 이미지 선요청~~
  - 화면에 보이지 않는 이미지들은 lazy-loading
 
 ### 콘텐츠 컴포넌트에 lazy-loading 적용
@@ -41,7 +41,40 @@
  - 현재 이미지들은 한 페이지에 20개 씩 불러오는 상황
  - 콘텐츠를 보여주는 것도 중요하지만 메인 배너가 먼저 보여야 유저가 지루하지 않아 이탈율이 적을 거라고 판단
 
-## fetch() 기반 프리패치
+### 탠스택 쿼리의 prefetchQuery 사용
+```ts
+//MainLayout.tsx
+export default function MainLayout() {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
+
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    queryClient.prefetchQuery({
+      queryKey: imageKeys.listWithParams({ page: 1, per_page: 3 }),
+      queryFn: () => api.getImages({ page: 1, per_page: 3 }),
+      staleTime: 1000 * 60 * 5,
+    });
+  }, []);
+  return (
+    <div className="w-screen">
+      {isHomePage && <HomeHero />}
+      <main className="w-full px-4">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+```
+ - LCP 대상 이미지(API로 받아온)를 **미리 캐시에 저장**
+ - 이미지를 렌더링할 때 API 지연 없이 즉시 표시되어 **LCP 개선 효과**
+
+#### 이 방식이 LCP에 좋은 이유
+ - 기존에는 HomeHero 마운트 시점에 API 호출 → 응답 지연 → `<img>` 늦게 렌더
+ - prefetchQuery를 통해 **미리 데이터 준비** → <img>는 렌더 타이밍에 **즉시 렌더**
+
+## 보류
+### fetch() 기반 프리패치
  - **브라우저에게 이미지 파일을 먼저 요청해서, 캐시에 저장해두는 방식**
  - 나중에 `<img src="...">`가 렌더될 때 브라우저가 이미 받아둔 이미지를 바로 보여줄 수 있어서 LCP 개선에 도움
 
