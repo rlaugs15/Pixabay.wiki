@@ -29,7 +29,7 @@
  - 탠스택 쿼리의 prefetchQuery 사용
  - 화면에 보이지 않는 이미지들은 lazy-loading
 
-### 콘텐츠 컴포넌트에 lazy-loading 적용
+### 1. 콘텐츠 컴포넌트에 lazy-loading 적용
 <img width="722" alt="Image" src="https://github.com/user-attachments/assets/17df3c0a-f2b4-45cf-ae1f-82f7f2fc73b7" />
 
 ```typescript
@@ -43,7 +43,7 @@
  - 현재 이미지들은 한 페이지에 20개 씩 불러오는 상황
  - 콘텐츠를 보여주는 것도 중요하지만 메인 배너가 먼저 보여야 유저가 지루하지 않아 이탈율이 적을 거라고 판단
 
-### 탠스택 쿼리의 prefetchQuery 사용
+### 2. 탠스택 쿼리의 prefetchQuery 사용
 ```ts
 //MainLayout.tsx
 export default function MainLayout() {
@@ -74,6 +74,8 @@ export default function MainLayout() {
 #### 이 방식이 LCP에 좋은 이유
  - 기존에는 HomeHero 마운트 시점에 API 호출 → 응답 지연 → `<img>` 늦게 렌더
  - prefetchQuery를 통해 **미리 데이터 준비** → <img>는 렌더 타이밍에 **즉시 렌더**
+
+____
 
 ## 보류
 ### fetch() 기반 프리패치
