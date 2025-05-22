@@ -45,11 +45,12 @@
 
 ### 2. 탠스택 쿼리의 prefetchQuery 사용
 ```ts
-//MainLayout.tsx
+//MainLayout.tsx(루트 레이아웃)
 export default function MainLayout() {
   const { pathname } = useLocation();
   const isHomePage = pathname === "/";
 
+  //배너 이미지를 미리 캐시
   const queryClient = useQueryClient();
   useEffect(() => {
     queryClient.prefetchQuery({
