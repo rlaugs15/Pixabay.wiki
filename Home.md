@@ -49,15 +49,11 @@
    - `aspect-[16/9]`으로 고정 비율 설정: 콘텐츠 밀림 방지
    - `fetchpriority="high"` 지정: 이미지 지연 로딩으로 인한 위치 변경 방지
 
-### FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선
- - __문제 원인__
-   - 렌더링 차단 리소스(JS, CSS), 느린 폰트 로딩 등으로 콘텐츠가 늦게 보임
- - __해결 방법__
-   - __코드 스플리팅:__ React.lazy + Suspense로 초기 로딩 줄이기
-   - __렌더링 차단 JS/CSS 최소화:__ 불필요한 외부 JS 제거, 스타일 최소화
-   - __폰트 최적화:__ `font-display: swap` 적용하여 빠르게 텍스트 보이도록
-   - __크리티컬 CSS 인라인:__ 가장 먼저 보여야 할 스타일은 <style>로 직접 삽입
-   - 가능하다면 React SSR 또는 React 19의 서버 컴포넌트 활용 고려
+### [FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선](https://github.com/rlaugs15/Pixabay/wiki/FCP-&-SI-(First-Contentful-Paint---Speed-Index)-%E2%80%94-%EC%A0%84%EC%B2%B4%EC%A0%81%EC%9D%B8-%EC%B2%B4%EA%B0%90-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0)
+ - 구조적 한계 안에서 다음 전략을 통해 FCP & SI 점수 개선을 시도
+   - React.lazy와 Suspense를 활용한 초기 번들 크기 축소
+> - 여전히 SSR 기반의 서버 콘텐츠 제공이 불가능하므로, FCP/SI 점수는 구조적으로 완벽한 개선은 어려움
+> - 코드 분리와 텍스트 우선 렌더링 전략을 통해 체감 성능을 어느 정도 확보
 
 ## 실험 내용
  - [조건부 렌더링 vs 레이지 로딩(조건부)](https://velog.io/@rlaugs15/Lazy-loading-preload%EB%A1%9C-Component-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0#%EC%A1%B0%EA%B1%B4%EB%B6%80-%EB%A0%8C%EB%8D%94%EB%A7%81-vs-%EB%A0%88%EC%9D%B4%EC%A7%80-%EB%A1%9C%EB%94%A9%EC%A1%B0%EA%B1%B4%EB%B6%80)
