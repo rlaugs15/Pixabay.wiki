@@ -76,6 +76,21 @@ export default function MainLayout() {
  - 기존에는 HomeHero 마운트 시점에 API 호출 → 응답 지연 → `<img>` 늦게 렌더
  - prefetchQuery를 통해 **미리 데이터 준비** → <img>는 렌더 타이밍에 **즉시 렌더**
 
+### 3. 배너 이미지에 `loading="eager` 지정
+```tsx
+<img
+  src={image.largeImageURL}
+  alt={`slide-${image.id}`}
+  loading="eager" //
+  fetchPriority="high"
+  className="w-full h-auto aspect-[16/9] object-cover"
+/>
+```
+ - **loading="eager"**
+   - 브라우저가 해당 이미지를 지연(lazy)이 아닌 즉시 로드하게 만드는 속성
+ - **fetchpriority="high"**
+   - 브라우저가 해당 리소스를 최우선 순위로 가져오도록 지시
+
 ____
 
 ## 보류
