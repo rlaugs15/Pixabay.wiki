@@ -133,6 +133,19 @@ useEffect(() => {
  - **이미지가 조건부로 렌더되는 경우에 가장 효과적**
 ____
 
+## prefetchQuery와 브라우저 이미지 프리로드 (new Image() 전략)의 차이점과 역할
+
+전략 | 작동 위치 | 목적 | 대상 | 작동 시점
+-- | -- | -- | -- | --
+prefetchQuery() | React Query 레벨 (JS 메모리) | 이미지 URL을 포함한 API 데이터 미리 가져오기 | JSON, URL, 텍스트 등 | 컴포넌트 마운트 전 (예: MainLayout)
+new Image().src | 브라우저 네트워크 레벨 | <img>가 사용하기 전 브라우저가 이미지를 먼저 다운로드하게 함 | 실제 이미지 파일 | <img> 렌더링 전에 실행될 때
+
+### 둘을 함께 쓰는 이유
+1. 이미지 URL이 외부 API를 통해 동적으로 제공  
+2. 이걸 먼저 가져오려면 prefetchQuery()로 API 응답을 메모리에 저장 필요  
+3. 가져온 image.largeImageURL을 new Image().src에 넣어야 브라우저가 그 이미지를 **미리 다운로드** 가능
+____
+
 ## 어떤 요소가 LCP인지 크롬 DevTools로 확인하는 방법
 
 #### 1. 크롬 → F12 → Performance 탭
