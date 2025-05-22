@@ -43,6 +43,11 @@
    - 브라우저 캐시 선요청 및 탠스택 쿼리 캐시 미리 적재 등을 통해 렌더 타이밍 지연을 최소화하는 데 초점
 
 ### [CLS (Cumulative Layout Shift) — 사용자 경험 개선](https://github.com/rlaugs15/Pixabay/wiki/CLS-(Cumulative-Layout-Shift)-%E2%80%94-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0)
+ - 오픈 API + 리액트의 구조적 한계로 인해 이미지 크기 사전 파악 및 SSR 기반의 레이아웃 안정화에 제한
+ - **구조적 한계 안에서 다음 전략을 적용해 CLS를 안정적으로 개선**
+   - `<img>`에 `loading="eager"` 적용: 초기 렌더 타이밍에 이미지 공간 확보
+   - `aspect-[16/9]`으로 고정 비율 설정: 콘텐츠 밀림 방지
+   - `fetchpriority="high"` 지정: 이미지 지연 로딩으로 인한 위치 변경 방지
 
 ### FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선
  - __문제 원인__
