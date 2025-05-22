@@ -20,19 +20,29 @@
      - react-lazyload 등의 최적화 도구 활용
    - CDN 이미지 사용 또는 미리 렌더링된 콘텐츠 제공
    - 탠스택 쿼리의 prefetchQuery 사용
-   - ~~fetch()를 통한 이미지 선요청~~
+   - 브라우저 이미지 프리로드 (new Image() 전략)
 
 ## 해결 방법
-**지금 상황(오픈 API + 리액트 앱)에서는 세 가지 방법으로 제한된다고 판단**
+**지금 상황(오픈 API + 리액트)에서는 네 가지 방법으로 제한된다고 판단**
  - 중요 이미지에 `loading="eager` 지정
- - ~~`fetch()`를 통한 이미지 선요청~~
+ - 브라우저 이미지 프리로드 (new Image() 전략)
  - 탠스택 쿼리의 prefetchQuery 사용
  - 화면에 보이지 않는 이미지들은 lazy-loading
+
+### 주요 조합표
+
+전략 | 위치 | 설명
+-- | -- | --
+prefetchQuery() | MainLayout | 이미지 URL 등 API 데이터를 먼저 가져옴
+브라우저 이미지 프리로드 (new Image() 전략) | HomeHero | 브라우저가 이미지를 미리 다운로드하게 만듦
+`<img loading="eager" fetchPriority="high">` | HomeHero | 해당 이미지를 가장 먼저 렌더하도록 브라우저에 힌트 줌
+
 
 ### 1. 콘텐츠 컴포넌트에 lazy-loading 적용
 <img width="722" alt="Image" src="https://github.com/user-attachments/assets/17df3c0a-f2b4-45cf-ae1f-82f7f2fc73b7" />
 
 ```typescript
+//HomeHero.tsx
 <section className="w-full relative">
   <Suspense fallback={<div className="animate-pulse w-full min-h-[500px]" />}>
         <HomeMasonrySection data={data} type={type} />
@@ -76,7 +86,7 @@ export default function MainLayout() {
  - 기존에는 HomeHero 마운트 시점에 API 호출 → 응답 지연 → `<img>` 늦게 렌더
  - prefetchQuery를 통해 **미리 데이터 준비** → <img>는 렌더 타이밍에 **즉시 렌더**
 
-### 3. 배너 이미지에 `loading="eager` 지정
+### 3. 배너 이미지(HomeHero)에 `loading="eager` 지정
 ```tsx
 <img
   src={image.largeImageURL}
@@ -91,78 +101,37 @@ export default function MainLayout() {
  - **fetchpriority="high"**
    - 브라우저가 해당 리소스를 최우선 순위로 가져오도록 지시
 
+### 브라우저 이미지 프리로드 (new Image() 전략)
+ - 이미지를 미리 **브라우저 수준에서 다운로드**
+ - 이미지가 실제로 `<img>`로 렌더되기 전에 브라우저 캐시에 미리 저장
+
+```tsx
+const { data } = useQuery({
+  queryKey: imageKeys.listWithParams({ per_page: 3 }),
+  queryFn: () => api.getImages({ per_page: 3 }),
+});
+
+useEffect(() => {
+  if (data?.[0]?.largeImageURL) {
+    const preloadImage = new Image();
+    preloadImage.src = data[0].largeImageURL;
+  }
+}, [data]);
+```
+#### 작동 방식
+1. `new Image()` 객체를 만들고
+2. src에 이미지 URL을 넣으면
+3. 브라우저는 해당 이미지를 다운로드해서 **캐시에 저장**
+4. 이후 같은 URL의 `<img>`가 렌더되면 **네트워크 요청 없이 바로 캐시에서 불러온다.**
+
+#### 장점
+ - 브라우저가 이미지를 **진짜로 다운로드)) 하기 때문에 LCP 개선에 실질적인 효과
+ - `<img>` 렌더 이전이라면 즉시 효과 발현
+
+#### 주의점
+ - useEffect가 너무 늦게 실행되면 이미 `<img>`가 렌더되었을 수 있음
+ - **이미지가 조건부로 렌더되는 경우에 가장 효과적**
 ____
-
-## 보류
-### fetch() 기반 프리패치
- - **브라우저에게 이미지 파일을 먼저 요청해서, 캐시에 저장해두는 방식**
- - 나중에 `<img src="...">`가 렌더될 때 브라우저가 이미 받아둔 이미지를 바로 보여줄 수 있어서 LCP 개선에 도움
-
-**코드 예시**
-```typescript
-// 이미지 URL을 받아 fetch 요청만 보내는 함수
-const prefetchImage = (url: string) => {
-  fetch(url, { mode: "no-cors" }) // 이미지라 CORS 설정 필요 없음
-    .then(() => {
-      console.log("이미지 프리패치 성공", url);
-    })
-    .catch((err) => {
-      console.log("프리패치 실패", err);
-    });
-};
-```
-### 과정
-1. `<img src="...">`는 이미지를 즉시 보여주면서 처음 다운로드  
-2. `fetch("...")`는 이미지를 미리 받아놓기만 함 (화면에 보이진 않음)  
-3. 브라우저는 해당 이미지를 캐시에 보관  
-4. 나중에 `<img>`가 같은 URL로 렌더되면, 이미 받아놓은 걸 바로 씀  
-
-### HomeHero 컴포넌트에서 선요청
-```typescript
-useEffect(() => {
-  const firstImageUrl = imagesData?.hits?.[0]?.largeImageURL;
-
-  if (firstImageUrl) {
-    prefetchImage(firstImageUrl); // 첫 이미지 미리 요청
-  }
-}, [imagesData]);
-```
- - 여러 장을 다 prefetch할 필요 없음. 가장 첫 장만 하면 됨
-
-### 의문: 브라우저가 DOM을 렌더링한 후 useEffect가 실행되면 이미 늦은 거 아닌가?
- - useEffect의 fetch() 방식은 "진짜 LCP 대상이 마운트되기 전에 실행된다면" 유효
- - 하지만 이미 LCP 요소가 렌더된 이후에 실행된다면 효과는 거의 없음
-
-#### 리액트의 랜더 흐름
-1. 컴포넌트 렌더링 (`<img>` 포함)
-2. 화면 Paint (LCP는 이 순간 기준으로 측정)
-3. useEffect 실행(이 시점에 fetch가 실행되면 이미 LCP 측정은 끝났을 수 있음)
-
-### 유효한 경우
- - 첫 렌더에는 `<img>`가 아직 없고
- - `useEffect(fetch())`가 먼저 실행돼서 이미지가 캐시에 선요청
- - 이후 `<img>`가 마운트될 때 즉시 캐시 사용
-
-#### 유효한 경우의 예시
-```typescript
-const { data: imagesData } = useImages();
-
-// 이 시점엔 DOM에 img가 아직 없음
-useEffect(() => {
-  if (imagesData?.hits[0]?.largeImageURL) {
-    fetch(imagesData.hits[0].largeImageURL, { mode: "no-cors" });
-  }
-}, [imagesData]);
-
-return (
-  <div>
-    {/* 이게 나중에 조건에 따라 렌더됨 */}
-    {imagesData?.hits.length && (
-      <img src={imagesData.hits[0].largeImageURL} />
-    )}
-  </div>
-);
-```
 
 ## 어떤 요소가 LCP인지 크롬 DevTools로 확인하는 방법
 
