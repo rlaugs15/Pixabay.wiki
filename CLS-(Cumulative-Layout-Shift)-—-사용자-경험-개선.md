@@ -10,18 +10,16 @@
  - 스켈레톤 및 Suspense 컴포넌트 사용
 
 ## 해결 방법
- - `<img>`에 `loading="eager"` 적용
+ - `<img>`에 `loading="eager"`
+ - `<img>`에 `aspect-[16/9]` 적용하여 로딩 중 공간 확보
 
-## 결과
+### loading="eager"
 
- - HomeHero 컴포넌트의 슬라이드 이미지에 loading="eager" 옵션을 명시한 뒤, CLS 점수가 0.17 → 0.00으로 개선
-
->### loading="eager"란?
+>#### loading="eager"란?
 > - 브라우저가 해당 이미지를 **지연(lazy)이 아닌 즉시 로드**하게 만드는 속성
 > - 일반적으로 LCP 후보(슬라이드, 히어로 이미지 등)는 eager로 설정하는 것이 최적
 
-### 왜 loading="eager"만으로 개선되었을까?
-핵심은 **브라우저가 이미지를 언제 로드하느냐에 따라 레이아웃이 바뀔 수 있다는 것**
+ - 핵심은 **브라우저가 이미지를 언제 로드하느냐에 따라 레이아웃이 바뀔 수 있다는 것**
 
  - 기본적으로 <img>는 loading="lazy"가 적용되면, **화면에 보일 때까지 로딩을 미룬다.**
  - 이 과정에서 **초기 렌더 시 이미지 영역이 비어 있게 되어**, 이미지가 나중에 로드되면 콘텐츠가 "밀려나는" 일이 발생한다.
@@ -33,9 +31,9 @@
 ```tsx
 <img
   src={image.largeImageURL}
-  alt={`slide-${image.id}`}
+  alt={`id-${image.id}`}
   loading="eager" // CLS 개선 핵심
-  className="w-full h-auto object-cover object-center"
+  className="w-full aspect-[16/9] object-cover"
 />
 ```
 
@@ -54,7 +52,7 @@
   alt={`slide-${image.id}`}
   loading="eager" // CLS 개선 핵심
   fetchpriority="high" // LCP까지 함께 최적화 (선택 사항)
-  className="w-full h-auto object-cover object-center"
+  className="w-full aspect-[16/9] object-cover"
 />
 ```
 
