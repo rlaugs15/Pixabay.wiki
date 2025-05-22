@@ -110,6 +110,17 @@ useQuery({
 
  -  [useSearchParams Zustand를 통한 쿼리스트링 관리](https://github.com/rlaugs15/Pixabay/wiki/useSearchParams---Zustand%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%BF%BC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A7%81-%EA%B4%80%EB%A6%AC)
 
+## 현재 구조에서의 성능 최적화 한계 -> 넥스트로 마이그레이션
+
+성능 지표 | 현재 수치 | 구조적 한계 | 적용한 대응 | 개선 가능성
+-- | -- | -- | -- | --
+FCP (First Contentful Paint) | 2,593ms | CSR 구조로 HTML 초기 콘텐츠 없음 | 없음 (불가) | 어려움
+SI (Speed Index) | 3,300ms | 이미지와 초기 콘텐츠 렌더 지연 | HomeHero 로딩 단순화 | 제한적
+LCP (Largest Contentful Paint) | 7,536ms | 오픈 API 이미지 지연 + CSR 구조 | prefetchQuery, new Image(), loading="eager" | 일부 가능
+TBT (Total Blocking Time) | 64ms | 없음 (JS 블로킹 최적화 완료) | 경량 코드, React 성능 최적화 | 매우 양호
+CLS (Cumulative Layout Shift) | 0.22 | 이미지 크기 사전 정보 없음 | aspect-[16/9], eager, Skeleton | 잘 개선됨
+
+
 ## 후기
  - ### [레이지 로딩을 적용했더니 오히려 점수가 떨어졌다?](https://github.com/rlaugs15/Pixabay/wiki/%EB%A0%88%EC%9D%B4%EC%A7%80-%EB%A1%9C%EB%94%A9%EC%9D%84-%EC%A0%81%EC%9A%A9%ED%96%88%EB%8D%94%EB%8B%88-%EC%98%A4%ED%9E%88%EB%A0%A4-%EC%A0%90%EC%88%98%EA%B0%80-%EB%96%A8%EC%96%B4%EC%A1%8C%EB%8B%A4%3F)
 
