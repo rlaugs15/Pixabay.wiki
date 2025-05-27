@@ -33,7 +33,8 @@
 ```
 
 #### next/image 컴포넌트 사용
- - 
+ - WebP 포맷으로 변환
+ - next.config.js의 images.domains 설정을 통해 외부 이미지도 자동 최적화
 
 #### priority 속성
  - LCP 대상 이미지를 우선 로드하게 하여 실제로 Paint 타이밍 앞당김
