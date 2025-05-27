@@ -37,10 +37,12 @@
 → 기준(0.1)을 초과함. 이미지/광고 등 사이즈 명시 필요
 
 ## 개선 포인트
-### [LCP (Largest Contentful Paint) — 최우선 개선 대상](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81)
+### [LCP (Largest Contentful Paint) — 최우선 개선 대상(리엑트)](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81)
  - 오픈 API + 리액트의 한계로 인해 가장 중요한 확장자 변환(webp)과 서버 응답 속도, SSR 기반의 초기 렌더 제한
  - 구조적 한계 안에서 최대한의 LCP 최적화를 수행
    - 브라우저 캐시 선요청 및 탠스택 쿼리 캐시 미리 적재 등을 통해 렌더 타이밍 지연을 최소화하는 데 초점
+
+### [LCP (Largest Contentful Paint) — 최우선 개선 대상(넥스트)](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81(%EB%84%A5%EC%8A%A4%ED%8A%B8))
 
 ### [CLS (Cumulative Layout Shift) — 사용자 경험 개선](https://github.com/rlaugs15/Pixabay/wiki/CLS-(Cumulative-Layout-Shift)-%E2%80%94-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0)
  - 오픈 API + 리액트의 구조적 한계로 인해 이미지 크기 사전 파악 및 SSR 기반의 레이아웃 안정화에 제한
