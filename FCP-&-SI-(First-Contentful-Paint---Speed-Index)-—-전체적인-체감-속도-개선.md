@@ -32,5 +32,9 @@ const HomeMasonrySection = lazy(() => import("./HomeMasonrySection"));
  - 체 JS 번들 사이즈를 줄여 초기 렌더링 속도 개선
 
 #### 코드 스플리팅이 SI에 미치는 영향
+![Image](https://github.com/user-attachments/assets/c86b85c1-1526-41ef-ac28-4e390ed0ac92)
+
+A,B페이지 모두 로딩시간이 동일하다고 했을 때 B페이지가 더 빨리 로드 된것으로 계산되며 더 높은 점수를 받는다.
+
 초기 JS가 작아지면서 브라우저 Paint 시점이 빨라짐  
  - Suspense fallback: 콘텐츠가 늦게 로딩되더라도 **보이는 화면**을 먼저 구성
