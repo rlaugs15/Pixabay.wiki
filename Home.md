@@ -77,9 +77,7 @@ CLS (Cumulative Layout Shift) | 0.22 | 이미지 크기 사전 정보 없음 | a
  - ### [라이트하우스에서 시맨틱 태그의 중요성](https://github.com/rlaugs15/Pixabay/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%EC%97%90%EC%84%9C-%EC%8B%9C%EB%A7%A8%ED%8B%B1-%ED%83%9C%EA%B7%B8%EC%9D%98-%EC%A4%91%EC%9A%94%EC%84%B1)
    - 시맨틱 태그는 SEO 뿐 아니라 라이트하우스 점수에도 영향을 미친다.
 
- - ### 왜 리액트 서버 컴포넌트를 쓰지 않고 넥스트JS로 바꿨나?
+ - ### [왜 리액트 서버 컴포넌트를 쓰지 않고 넥스트JS로 바꿨나?](https://github.com/rlaugs15/Pixabay/wiki/%EC%99%9C-%EB%A6%AC%EC%95%A1%ED%8A%B8-%EC%84%9C%EB%B2%84-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EB%A5%BC-%EC%93%B0%EC%A7%80-%EC%95%8A%EA%B3%A0-%EB%84%A5%EC%8A%A4%ED%8A%B8JS%EB%A1%9C-%EB%B0%94%EA%BF%A8%EB%82%98%3F)
    - SSG / ISR 지원
    - 이미지 최적화(webp)
    - 쉬운 사용법으로 인한 생산성 증가
-
- - 
