@@ -4,8 +4,11 @@
  - 라프텔 이용 중 사이트의 성능이 궁금하여 Lighthouse Scoring Calculator로 측정
  - 성능이 떨어지는 부분을 내가 개선할 수 있지 않을까?
 
-### Fixabay 측정 결과
+### Fixabay 측정 결과(개전 전)
 <img width="703" alt="Image" src="https://github.com/user-attachments/assets/432e5db9-7276-42c4-ae68-f1580aa81601" />
+
+### Fixabay 측정 결과(개선 후)
+<img width="764" alt="Image" src="https://github.com/user-attachments/assets/2460f4e9-acf5-4aec-a56d-4d083c4745f2" />
 
 ### 개선이 필요한 항목
 #### SI (Speed Index)
