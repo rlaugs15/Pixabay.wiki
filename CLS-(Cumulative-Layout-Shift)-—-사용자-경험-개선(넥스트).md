@@ -74,16 +74,20 @@ export async function getImages(
 
 ### 3. 배너 이미지(<Image />)에 공간 확보 + priority
 ```tsx
-<CarouselItem key={image.id} className="relative w-full h-auto aspect-[16/9]">
-  <Image
-    src={image.largeImageURL}
-    alt="배너 이미지"
-    priority
-    fill
-    className="object-cover"
-    sizes="100vw"
-  />
-</CarouselItem>
+<CarouselContent>
+  {images?.hits.map((image, index) => (
+    <CarouselItem key={image.id} className="relative w-full h-auto aspect-[16/9]">
+      <Image
+        src={image.largeImageURL}
+        alt="배너 이미지"
+        priority={index === 0} // 첫 번째 이미지에만 priority
+        fill
+        className="object-cover"
+        sizes="100vw"
+      />
+    </CarouselItem>
+  ))}
+</CarouselContent>
 ```
  - fill 사용 시 반드시 부모 요소에 aspect 비율 또는 height 지정
  - 이 방식은 이미지가 늦게 로드되더라도 공간을 미리 확보하여 CLS 발생하지 않음
