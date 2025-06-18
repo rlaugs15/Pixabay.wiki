@@ -45,12 +45,15 @@
 ### [LCP (Largest Contentful Paint) — 최우선 개선 대상(넥스트)](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81(%EB%84%A5%EC%8A%A4%ED%8A%B8))
  - next/image 컴포넌트의 WebP 자동 지원, priority 등의 기능 사용
 
-### [CLS (Cumulative Layout Shift) — 사용자 경험 개선](https://github.com/rlaugs15/Pixabay/wiki/CLS-(Cumulative-Layout-Shift)-%E2%80%94-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0)
+### [CLS (Cumulative Layout Shift) — 사용자 경험 개선(리액트)](https://github.com/rlaugs15/Pixabay/wiki/CLS-(Cumulative-Layout-Shift)-%E2%80%94-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0(%EB%A6%AC%EC%95%A1%ED%8A%B8))
  - 오픈 API + 리액트의 구조적 한계로 인해 이미지 크기 사전 파악 및 SSR 기반의 레이아웃 안정화에 제한
  - **구조적 한계 안에서 다음 전략을 적용해 CLS를 안정적으로 개선**
    - `<img>`에 `loading="eager"` 적용: 초기 렌더 타이밍에 이미지 공간 확보
    - `aspect-[16/9]`으로 고정 비율 설정: 콘텐츠 밀림 방지
    - `fetchpriority="high"` 지정: 이미지 지연 로딩으로 인한 위치 변경 방지
+
+### CLS (Cumulative Layout Shift) — 사용자 경험 개선(넥스트)
+
 
 ### [FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선](https://github.com/rlaugs15/Pixabay/wiki/FCP-&-SI-(First-Contentful-Paint---Speed-Index)-%E2%80%94-%EC%A0%84%EC%B2%B4%EC%A0%81%EC%9D%B8-%EC%B2%B4%EA%B0%90-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0)
  - 구조적 한계 안에서 다음 전략을 통해 FCP & SI 점수 개선을 시도
