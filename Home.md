@@ -54,7 +54,7 @@
 
 ### [CLS (Cumulative Layout Shift) — 사용자 경험 개선(넥스트)](https://github.com/rlaugs15/Pixabay/wiki/CLS-(Cumulative-Layout-Shift)-%E2%80%94-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0(%EB%84%A5%EC%8A%A4%ED%8A%B8))
  - 콘텐츠 이동(CLS)을 방지하기 위해 SSR 시점에 이미지 공간을 미리 확보
- - fill + aspect-ratio 조합으로 이미지가 늦게 떠도 구조가 흔들리지 않게 처리
+ - mext/image의 fill + aspect-ratio 조합으로 이미지가 늦게 떠도 구조가 흔들리지 않게 처리
  - 렌더 전 자리 확보 → 렌더 후 이동 없음 → 사용자 경험 개선
 
 ### [FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선](https://github.com/rlaugs15/Pixabay/wiki/FCP-&-SI-(First-Contentful-Paint---Speed-Index)-%E2%80%94-%EC%A0%84%EC%B2%B4%EC%A0%81%EC%9D%B8-%EC%B2%B4%EA%B0%90-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0)
