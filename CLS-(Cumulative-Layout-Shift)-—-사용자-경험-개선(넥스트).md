@@ -14,7 +14,6 @@
 ## 시도할 방법
  - `<Image>`에 width, height 또는 fill + aspect-ratio 적용하여 공간 확보
  - 중요한 이미지에 `<Image priority />` 사용해 즉시 로드로 이동 최소화
- - next/font에서 `display: 'swap'` 적용해 웹폰트 CLS 제거
  - 동적 콘텐츠는 최소 높이 확보 후 Suspense 등으로 감싸기
 
 
