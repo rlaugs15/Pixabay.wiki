@@ -1,8 +1,8 @@
 # Fixabay
 
 ## 계기
- - 라프텔 이용 중 사이트의 성능이 궁금하여 Lighthouse Scoring Calculator로 측정
- - 성능이 떨어지는 부분을 내가 개선할 수 있지 않을까?
+ - 라프텔 이용 중 사이트의 성능이 궁금하여 라이트하우스로 성능 측정
+ - 성능이 떨어지는 부분을 내가 개선할 수 있지 않을까?라는 부분에서 시작
 
 ### Fixabay 측정 결과(개전 전)
 <img width="703" alt="Image" src="https://github.com/user-attachments/assets/432e5db9-7276-42c4-ae68-f1580aa81601" />
@@ -40,7 +40,7 @@
 → 기준(0.1)을 초과함. 이미지/광고 등 사이즈 명시 필요
 
 ## 개선 포인트
-### [LCP (Largest Contentful Paint) — 최우선 개선 대상(리엑트)](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81(%EB%A6%AC%EC%95%A1%ED%8A%B8))
+### [LCP (Largest Contentful Paint) — 최우선 개선 대상(리액트)](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81(%EB%A6%AC%EC%95%A1%ED%8A%B8))
  - 오픈 API + 리액트의 한계로 인해 가장 중요한 확장자 변환(webp)과 서버 응답 속도, SSR 기반의 초기 렌더 제한
  - 구조적 한계 안에서 최대한의 LCP 최적화를 수행
    - 브라우저 캐시 선요청 및 탠스택 쿼리 캐시 미리 적재 등을 통해 렌더 타이밍 지연을 최소화하는 데 초점
