@@ -60,7 +60,7 @@
  - next/image의 fill + aspect-ratio 조합으로 이미지가 늦게 떠도 구조가 흔들리지 않게 처리
  - 렌더 전 자리 확보 → 렌더 후 이동 없음 → 사용자 경험 개선
 
-### [FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선](https://github.com/rlaugs15/Pixabay/wiki/FCP-&-SI-(First-Contentful-Paint---Speed-Index)-%E2%80%94-%EC%A0%84%EC%B2%B4%EC%A0%81%EC%9D%B8-%EC%B2%B4%EA%B0%90-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0)
+### [FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선(리액트)](https://github.com/rlaugs15/Pixabay/wiki/FCP-&-SI-(First-Contentful-Paint---Speed-Index)-%E2%80%94-%EC%A0%84%EC%B2%B4%EC%A0%81%EC%9D%B8-%EC%B2%B4%EA%B0%90-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0(%EB%A6%AC%EC%95%A1%ED%8A%B8))
  - 구조적 한계 안에서 다음 전략을 통해 FCP & SI 점수 개선을 시도
    - React.lazy와 Suspense를 활용한 초기 번들 크기 축소
 > - 여전히 SSR 기반의 서버 콘텐츠 제공이 불가능하므로, FCP/SI 점수는 구조적으로 완벽한 개선은 어려움
