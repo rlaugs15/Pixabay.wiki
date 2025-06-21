@@ -66,6 +66,10 @@
 > - 여전히 SSR 기반의 서버 콘텐츠 제공이 불가능하므로, FCP/SI 점수는 구조적으로 완벽한 개선은 어려움
 > - 코드 분리와 텍스트 우선 렌더링 전략을 통해 체감 성능을 어느 정도 확보
 
+### [FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선(넥스트)](https://github.com/rlaugs15/Pixabay/wiki/FCP-&-SI-(First-Contentful-Paint---Speed-Index)-%E2%80%94-%EC%A0%84%EC%B2%B4%EC%A0%81%EC%9D%B8-%EC%B2%B4%EA%B0%90-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0(%EB%84%A5%EC%8A%A4%ED%8A%B8))
+ - CSR에서 불가능했던 초기 HTML 콘텐츠 포함, 서버에서의 이미지 사전 패칭을 통해 FCP & SI의 속도 향상
+ - 이미지 중심 서비스에서 LCP, SI 지연을 일으키던 **오픈 API 의존 문제**를 서버 컴포넌트 구조로 해결
+
 ## 실험 내용
  - [조건부 렌더링 vs 레이지 로딩(조건부)](https://velog.io/@rlaugs15/Lazy-loading-preload%EB%A1%9C-Component-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0#%EC%A1%B0%EA%B1%B4%EB%B6%80-%EB%A0%8C%EB%8D%94%EB%A7%81-vs-%EB%A0%88%EC%9D%B4%EC%A7%80-%EB%A1%9C%EB%94%A9%EC%A1%B0%EA%B1%B4%EB%B6%80)
  - [레이아웃 시프트](https://velog.io/@rlaugs15/%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83-%EC%8B%9C%ED%94%84%ED%8A%B8Layout-Shift)
