@@ -22,19 +22,27 @@
 ### 1. next/image 컴포넌트 사용 및 priority 속성 사용
 
 ```tsx
-<Image
-  src={image.largeImageURL}
-  alt="배너 이미지"
-  priority // LCP 대상 이미지를 우선 로드
-  fill
-  className="object-cover"
-  sizes="100vw"
-/>
+<CarouselContent>
+  {images?.hits.map((image, index) => (
+    <CarouselItem key={image.id} className="relative w-full h-auto aspect-[16/9]">
+      <Image
+        src={image.largeImageURL}
+        alt="배너 이미지"
+        priority={index === 0} // 첫 번째 이미지에만 priority
+        fill
+        className="object-cover"
+        sizes="100vw"
+      />
+    </CarouselItem>
+  ))}
+</CarouselContent>
 ```
 
 #### next/image 컴포넌트 사용
- - WebP 포맷으로 변환
+ - WebP 포맷으로 변환: 더 가볍게 로딩
  - next.config.js의 images.domains 설정을 통해 외부 이미지도 자동 최적화
+ - lazy loading 기본 적용: `priority`가 없으면 자동으로 `loading="lazy"` 처리되어 **첫 화면이 아닌 이미지의 불필요한 로딩을 방지**
 
 #### priority 속성
  - LCP 대상 이미지를 우선 로드하게 하여 실제로 Paint 타이밍 앞당김
+ - LCP 대상인 첫 이미지만 preloading
