@@ -39,6 +39,16 @@
 - **설명**: 콘텐츠가 로딩 도중 밀리거나 이동해 사용자가 실수로 클릭할 수 있는 현상
 → 기준(0.1)을 초과함. 이미지/광고 등 사이즈 명시 필요
 
+## 개선 포인트 요약
+
+| 지표                                    | 리액트 기반 개선 전략 (CSR)                                                                                                            | 넥스트 기반 개선 전략 (SSR + RSC)                                                                                                        |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **LCP**<br>(Largest Contentful Paint) | - `prefetchQuery()`로 이미지 URL 미리 가져오기<br>- `new Image().src`로 브라우저 프리로드<br>- `<img loading="eager" fetchpriority="high" />` 적용 | - **배너 이미지 데이터를 서버에서 fetch**<br>- `<Image priority={index === 0} />`로 **첫 이미지만 preload**<br>- `next/image`의 WebP 자동 변환          |
+| **FCP**<br>(First Contentful Paint)   | - `React.lazy + Suspense`로 번들 크기 축소<br>- `h1`, `p` 같은 텍스트를 먼저 배치                                                              | - **서버 컴포넌트에서 배너 구조와 텍스트를 먼저 렌더링**<br>- HTML에 초기 콘텐츠 포함                                                                         |
+| **SI**<br>(Speed Index)               | - 코드 스플리팅으로 초기 JS 줄이기<br>- `Suspense fallback`으로 뼈대 먼저 보여주기<br>- 이미지 lazy 로딩 적용                                               | - **배너 이미지를 서버에서 fetch한 뒤 캐러셀 구성 선렌더**<br>- 첫 이미지만 preload로 브라우저 Paint 시점 앞당김                                                   |
+| **CLS**<br>(Cumulative Layout Shift)  | - `<img>`에 `aspect-[16/9]` 적용으로 이미지 크기 고정<br>- `Suspense fallback`에 `min-h-[...]`로 렌더 전 공간 확보                                 | - **배너 이미지 위치를 서버에서 먼저 렌더하고 크기를 고정해 화면 밀림 방지**<br>- `<Image priority fill aspect-[16/9] />` 사용<br>- `Suspense fallback`에도 최소 높이 지정 |
+
+
 ## 개선 포인트
 ### [LCP (Largest Contentful Paint) — 최우선 개선 대상(리액트)](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81(%EB%A6%AC%EC%95%A1%ED%8A%B8))
  - 오픈 API + 리액트의 한계로 인해 가장 중요한 확장자 변환(webp)과 서버 응답 속도, SSR 기반의 초기 렌더 제한
