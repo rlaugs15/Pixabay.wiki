@@ -52,7 +52,6 @@
 | **SI**<br>(Speed Index)               | - 코드 스플리팅으로 초기 JS 줄이기<br>- `Suspense fallback`으로 뼈대 먼저 보여주기<br>- 이미지 lazy 로딩 적용                                               | - **배너 이미지를 서버에서 fetch한 뒤 캐러셀 구성 선렌더**<br>- 첫 이미지만 preload로 브라우저 Paint 시점 앞당김                                                   |
 | **CLS**<br>(Cumulative Layout Shift)  | - `<img>`에 `aspect-[16/9]` 적용으로 이미지 크기 고정<br>- `Suspense fallback`에 `min-h-[...]`로 렌더 전 공간 확보                                 | - **배너 이미지 위치를 서버에서 먼저 렌더하고 크기를 고정해 화면 밀림 방지**<br>- `<Image priority fill aspect-[16/9] />` 사용<br>- `Suspense fallback`에도 최소 높이 지정 |
 
-
 ## 개선 포인트
 ### [LCP (Largest Contentful Paint) — 최우선 개선 대상(리액트)](https://github.com/rlaugs15/Pixabay/wiki/LCP-(Largest-Contentful-Paint)-%E2%80%94-%EC%B5%9C%EC%9A%B0%EC%84%A0-%EA%B0%9C%EC%84%A0-%EB%8C%80%EC%83%81(%EB%A6%AC%EC%95%A1%ED%8A%B8))
  - 오픈 API + 리액트의 한계로 인해 가장 중요한 확장자 변환(webp)과 서버 응답 속도, SSR 기반의 초기 렌더 제한
@@ -83,6 +82,14 @@
 ### [FCP & SI (First Contentful Paint / Speed Index) — 전체적인 체감 속도 개선(넥스트)](https://github.com/rlaugs15/Pixabay/wiki/FCP-&-SI-(First-Contentful-Paint---Speed-Index)-%E2%80%94-%EC%A0%84%EC%B2%B4%EC%A0%81%EC%9D%B8-%EC%B2%B4%EA%B0%90-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0(%EB%84%A5%EC%8A%A4%ED%8A%B8))
  - CSR에서 불가능했던 초기 HTML 콘텐츠 포함, 서버에서의 이미지 사전 패칭을 통해 FCP & SI의 속도 향상
  - 이미지 중심 서비스에서 LCP, SI 지연을 일으키던 **오픈 API 의존 문제**를 서버 컴포넌트 구조로 해결
+
+## 리액트 성능 최적화(불필요한 리렌더링 줄이기)
+**초기 구현 과정에서 다음과 같은 불필요한 렌더링 문제가 있었고, 이를 개선하기 위한 전략을 적용**
+
+ - **컴포넌트로 분리**: 기능 단위로 나눠 필요한 부분만 렌더
+ - **상태 범위 최소화**: 부모가 아닌 자식에서 상태를 관리해 영향 축소
+ - **children props 활용**: 무거운 컴포넌트를 children으로 분리해 렌더링 최소화
+ - **메모화 최소 적용**: useMemo, useCallback은 props 최적화에만 사용, 과도한 적용은 피함
 
 ## 실험 내용
  - [조건부 렌더링 vs 레이지 로딩(조건부)](https://velog.io/@rlaugs15/Lazy-loading-preload%EB%A1%9C-Component-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0#%EC%A1%B0%EA%B1%B4%EB%B6%80-%EB%A0%8C%EB%8D%94%EB%A7%81-vs-%EB%A0%88%EC%9D%B4%EC%A7%80-%EB%A1%9C%EB%94%A9%EC%A1%B0%EA%B1%B4%EB%B6%80)
