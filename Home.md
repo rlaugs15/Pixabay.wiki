@@ -8,7 +8,7 @@
  - 이미지 중심 서비스로서 LCP, CLS 같은 성능 지표 분석이 용이
  - 오픈 API를 제공해 클론 사이트를 빠르게 구현 가능
 
-### Fixabay 측정 결과(개전 전)
+### Fixabay 측정 결과(개선 전)
 <img width="703" alt="Image" src="https://github.com/user-attachments/assets/432e5db9-7276-42c4-ae68-f1580aa81601" />
 
 ### Fixabay 측정 결과(개선 후)
